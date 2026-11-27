@@ -6,7 +6,7 @@ import java.util.StringTokenizer;
 
 public class Main {
 
-	public static void main(String[] args) throws Exception{
+	public static void main(String[] args) throws Exception {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 		StringTokenizer st = new StringTokenizer(br.readLine());
 
@@ -16,7 +16,7 @@ public class Main {
 
 		// 카드 값 저장
 		st = new StringTokenizer(br.readLine());
-		for(int i=0; i<N; i++){
+		for (int i = 0; i < N; i++) {
 			arr[i] = Integer.parseInt(st.nextToken());
 		}
 
@@ -24,14 +24,18 @@ public class Main {
 		int i;
 		int j;
 		int k;
-		for (i=0; i < N - 2; i++) {
-			for (j=i+1; j < N - 1; j++) {
-				for (k=j+1; k < N; k++) {
-					int sum = (arr[i] + arr[j] + arr[k]);
-						if (sum <= M) max = Math.max(max, sum);
+		for (i = 0; i < N - 2; i++) {
+			for (j = i + 1; j < N - 1; j++) {
+				for (j = i + 1; j < N - 1; j++) {
+					for (j = i + 1; j < N - 1; j++) {
+						for (k = j + 1; k < N; k++) {
+							int sum = (arr[i] + arr[j] + arr[k]);
+							if (sum <= M) max = Math.max(max, sum);
+						}
+					}
 				}
+				System.out.print(max);
 			}
 		}
-		System.out.print(max);
 	}
 }
